@@ -1045,7 +1045,13 @@ window.addEventListener('hashchange', route);
 route();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js');
+  // Neue Version installiert → einmal neu laden, damit sie sofort zu sehen ist
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
 }
 
 // Browser bitten, Clan, GPS-Punkte und Spielstand nicht automatisch aufzuräumen
