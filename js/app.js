@@ -853,7 +853,11 @@ function drawTransfer(el) {
         <p><b>${isGps ? `${gpsCount} GPS-Punkte` : `${players.length} Kinder`}</b> – auf dem Spiel-Tablet im Startbildschirm „Vorbereitung“ scannen
           (oder mit der Kamera-App).${isGps ? '' : ' Vorher „Speichern“ nicht vergessen.'}</p>
         <div class="setup-qr big">${qrSvg(link)}</div>
-        <button class="btn ghost small" id="copy">Link kopieren</button>`;
+        <div class="row">
+          <button class="btn small" id="print-qr">🖨️ PDF anzeigen / drucken</button>
+          <button class="btn ghost small" id="copy">Link kopieren</button>
+        </div>`;
+      el.querySelector('#print-qr').onclick = () => printQrSheet(isGps ? 'gps' : 'players', link, { players, geo });
       el.querySelector('#copy').onclick = e => {
         navigator.clipboard?.writeText(link).then(() => { e.target.textContent = 'Kopiert ✓'; });
       };
@@ -877,6 +881,59 @@ function drawTransfer(el) {
     a.click();
     URL.revokeObjectURL(a.href);
   };
+}
+
+// Druckseite mit großem QR (Papier lässt sich besser scannen als ein Bildschirm).
+// Öffnet sich in einem neuen Fenster mit Druckdialog – dort „Als PDF speichern“ oder direkt drucken.
+function printQrSheet(kind, link, { players, geo }) {
+  const isGps = kind === 'gps';
+  const date = new Date().toLocaleDateString('de-DE');
+  const rows = isGps
+    ? stations.filter(s => geo[s.id]).map(s => {
+        const g = geo[s.id];
+        return `<tr><td class="n">${roman(stations.indexOf(s) + 1)}</td><td>${s.title}</td><td class="c">${g.lat}, ${g.lon}</td><td class="c">${g.acc != null ? `±${g.acc} m` : ''}</td></tr>`;
+      }).join('')
+    : players.map(p => `<tr><td>${esc(p.name) || '–'}</td><td>${esc(p.apprentice)}</td><td>${esc(p.warrior)}</td><td>${roleTitle(p)}</td></tr>`).join('');
+  const head = isGps
+    ? '<tr><th>#</th><th>Station</th><th>Koordinaten</th><th>Genauigkeit</th></tr>'
+    : '<tr><th>Vorname</th><th>Schulname</th><th>Kriegername</th><th>Rolle</th></tr>';
+  const title = isGps ? 'GPS-Punkte fürs Spiel-Tablet' : 'Clan fürs Spiel-Tablet';
+  const sub = isGps
+    ? `${Object.keys(geo).length} Verstecke · Stand ${date} · Die Kinder auf dem Tablet bleiben dabei unverändert.`
+    : `${players.length} ${players.length === 1 ? 'Kind' : 'Kinder'} · Stand ${date} · Ersetzt den Clan auf dem Tablet, GPS-Punkte und Spielstand bleiben.`;
+  const check = isGps
+    ? `In der Vorbereitung steht „✓ ${Object.keys(geo).length} von ${stations.length - 1} Verstecken gespeichert“.`
+    : `In der Vorbereitung steht „✓ ${players.length} Kinder“ mit den Namen darunter.`;
+
+  const w = window.open('', '_blank');
+  if (!w) return alert('Das Druckfenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.');
+  w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title}</title>
+    <style>
+      @page { size: A4; margin: 16mm; }
+      body { font-family: system-ui, -apple-system, sans-serif; color: #111; margin: 24px auto; max-width: 720px; padding: 0 16px; }
+      h1 { font-size: 24px; margin: 0 0 4px; } .sub { color: #555; margin: 0 0 14px; }
+      .qr { display: flex; justify-content: center; margin: 6px 0 12px; } .qr svg { width: 110mm; height: 110mm; }
+      ol { font-size: 14px; padding-left: 20px; margin: 0 0 14px; } li { margin: 3px 0; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      td, th { padding: 4px 8px; border-bottom: 1px solid #ddd; text-align: left; } th { font-size: 11px; color: #666; }
+      .n { font-family: Georgia, serif; font-weight: bold; } .c { white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .print { margin: 18px 0 0; padding: 10px 18px; font-size: 15px; }
+      @media print { .print { display: none; } body { margin: 0; } }
+    </style></head><body>
+    <h1>${title}</h1>
+    <p class="sub">${sub}</p>
+    <div class="qr">${qrSvg(link)}</div>
+    <ol>
+      <li>Tablet: In der App bei der Vorbereitung „📷 ${isGps ? 'GPS-QR' : 'Kinder-QR'} scannen“ – oder mit der Kamera-App / Google Lens scannen.</li>
+      <li>„${isGps ? 'GPS-Punkte übernehmen?' : 'Clan übernehmen?'}“ → <b>Übernehmen</b> tippen.</li>
+      <li>Kontrolle: ${check}</li>
+    </ol>
+    <table>${head}${rows}</table>
+    <button class="print" onclick="print()">🖨️ Drucken / Als PDF speichern</button>
+  </body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(() => w.print(), 400);
 }
 
 function viewSetup(data) {
