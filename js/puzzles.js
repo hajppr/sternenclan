@@ -308,7 +308,7 @@ const types = {
     // Viele Tablets melden höchstens 5 Touchpunkte gleichzeitig. Ab 5 Fingern
     // zählt die App nach kurzer Pause selbst bis zur vollen Zahl hoch.
     const real = Math.min(need, 5);
-    let shown = 0, holdTimer, fakeTimer;
+    let shown = 0, holdTimer, fakeTimer, started = false;
 
     const render = () => {
       count.textContent = `${shown} / ${need}`;
@@ -330,6 +330,9 @@ const types = {
     };
 
     const update = () => {
+      // Manche Tablets brechen ab dem 6. Finger Berührungen ab und melden sie als
+      // losgelassen. Daher: Sind einmal 5 Finger erkannt, läuft der Bann bis zum Ende durch.
+      if (started) return;
       clearTimeout(holdTimer);
       clearTimeout(fakeTimer);
       if (fingers.size < real) {
@@ -342,6 +345,7 @@ const types = {
       shown = Math.min(Math.max(shown, fingers.size), need);
       render();
       if (shown >= need) { hold(); return; }
+      started = true;
       feedback.className = 'feedback center';
       feedback.textContent = 'Der Bann spürt eure Pfoten …';
       fakeTimer = setTimeout(fakeStep, 900);
