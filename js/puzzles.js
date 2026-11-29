@@ -305,23 +305,46 @@ const types = {
     const count = el.querySelector('#count');
     const feedback = el.querySelector('.feedback');
     const fingers = new Set();
-    let holdTimer;
+    // Viele Tablets melden höchstens 5 Touchpunkte gleichzeitig. Ab 5 Fingern
+    // zählt die App nach kurzer Pause selbst bis zur vollen Zahl hoch.
+    const real = Math.min(need, 5);
+    let shown = 0, holdTimer, fakeTimer;
+
+    const render = () => {
+      count.textContent = `${shown} / ${need}`;
+      stone.style.setProperty('--glow', shown / need);
+    };
+    const hold = () => {
+      feedback.className = 'feedback center ok';
+      feedback.textContent = 'Haltet fest …';
+      holdTimer = setTimeout(() => {
+        stone.classList.add('lifted');
+        ctx.onSolved();
+      }, 1500);
+    };
+    const fakeStep = () => {
+      shown++;
+      render();
+      if (shown >= need) hold();
+      else fakeTimer = setTimeout(fakeStep, 400);
+    };
 
     const update = () => {
-      count.textContent = `${Math.min(fingers.size, need)} / ${need}`;
-      stone.style.setProperty('--glow', fingers.size / need);
       clearTimeout(holdTimer);
-      if (fingers.size >= need) {
-        feedback.className = 'feedback center ok';
-        feedback.textContent = 'Haltet fest …';
-        holdTimer = setTimeout(() => {
-          stone.classList.add('lifted');
-          ctx.onSolved();
-        }, 1500);
-      } else {
+      clearTimeout(fakeTimer);
+      if (fingers.size < real) {
+        shown = Math.min(fingers.size, need);
+        render();
         feedback.textContent = fingers.size ? `Noch ${need - fingers.size} Pfote${need - fingers.size > 1 ? 'n' : ''}!` : '';
         feedback.className = 'feedback center';
+        return;
       }
+      shown = Math.min(Math.max(shown, fingers.size), need);
+      render();
+      if (shown >= need) { hold(); return; }
+      feedback.className = 'feedback center';
+      feedback.textContent = 'Der Bann spürt eure Pfoten …';
+      fakeTimer = setTimeout(fakeStep, 900);
     };
     stone.addEventListener('pointerdown', e => {
       e.preventDefault();
