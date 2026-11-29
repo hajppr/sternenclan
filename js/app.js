@@ -399,7 +399,7 @@ function tokenFrom(text) {
 }
 
 function goToToken(text) {
-  const setup = String(text).match(/#\/setup\/([\w-]+)/);
+  const setup = String(text).match(/#\/setup\/([\w\-~!*%.]+)/);
   if (setup) {
     location.hash = `#/setup/${setup[1]}`;
     return true;
@@ -464,7 +464,8 @@ function startCamera(video, { onCode, onError }) {
   const tick = () => {
     if (stopped) return;
     if (video.readyState === video.HAVE_ENOUGH_DATA) {
-      const scale = Math.min(1, 640 / video.videoWidth);
+      // Nicht zu stark verkleinern – sonst verschwimmen die feinen Punkte dichter QR-Codes
+      const scale = Math.min(1, 1280 / video.videoWidth);
       canvas.width = video.videoWidth * scale;
       canvas.height = video.videoHeight * scale;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -475,7 +476,7 @@ function startCamera(video, { onCode, onError }) {
     raf = requestAnimationFrame(tick);
   };
 
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
     .then(s => {
       if (stopped) return s.getTracks().forEach(t => t.stop());
       stream = s;
@@ -545,7 +546,7 @@ function viewPrepare() {
       msg.textContent = '';
       stopScan = startCamera(box.querySelector('video'), {
         onCode: text => {
-          const m = String(text).match(/#\/setup\/([\w-]+)/);
+          const m = String(text).match(/#\/setup\/([\w\-~!*%.]+)/);
           const setup = m && decodeSetup(m[1]);
           if (!setup) {
             msg.className = 'feedback bad center';
@@ -857,9 +858,13 @@ function drawTransfer(el) {
         <div class="setup-qr big">${qrSvg(link)}</div>
         <div class="row">
           <button class="btn small" id="print-qr">🖨️ PDF anzeigen / drucken</button>
+          ${navigator.share ? '<button class="btn ghost small" id="share">📤 Link senden</button>' : ''}
           <button class="btn ghost small" id="copy">Link kopieren</button>
-        </div>`;
+        </div>
+        <p class="muted"><small>Scannen klappt nicht? „Link senden“ (z. B. per WhatsApp/Mail an sich selbst) und den Link auf dem Tablet in Chrome öffnen → „Übernehmen“.</small></p>`;
       el.querySelector('#print-qr').onclick = () => printQrSheet(isGps ? 'gps' : 'players', link, { players, geo });
+      const share = el.querySelector('#share');
+      if (share) share.onclick = () => navigator.share({ title: `${GAME.title} – ${isGps ? 'GPS-Punkte' : 'Clan'}`, url: link }).catch(() => {});
       el.querySelector('#copy').onclick = e => {
         navigator.clipboard?.writeText(link).then(() => { e.target.textContent = 'Kopiert ✓'; });
       };
