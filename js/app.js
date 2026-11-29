@@ -811,7 +811,9 @@ function renderClanEditor(box) {
       if (filled.some(p => !p.apprentice || !p.warrior)) return draw('Alle brauchen einen Schulnamen (…pfote) und einen Kriegernamen (🎲 schlägt welche vor).', true);
       players = filled;
       savePlayers(players);
-      clanFlash = `Gespeichert: ${players.length} ${players.length === 1 ? 'Kind' : 'Kinder'}.`;
+      const dupes = [...new Set(players.map(p => p.role).filter((r, n, all) => all.indexOf(r) !== n))];
+      clanFlash = `Gespeichert: ${players.length} ${players.length === 1 ? 'Kind' : 'Kinder'}.`
+        + (dupes.length ? ` ⚠️ Doppelte Rolle: ${dupes.map(r => GAME.roles[r].title).join(', ')} – dann fehlt an der Wächter-Eiche eine Zahl.` : '');
       route(); // Lösungstabelle (Rollen-Code) neu berechnen
     }
   });

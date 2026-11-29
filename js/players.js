@@ -41,12 +41,12 @@ export function decodeSetup(text) {
   }
 }
 
-// Rollen-Rätsel: nur Rollen verwenden, die wirklich jemand hat (max. 4 Zeichen).
+// Rollen-Rätsel: jede vergebene Rolle steuert ihre Zahl bei (doppelte Rollen nur einmal).
 export function roleOrder(order) {
   const assigned = [...new Set(getPlayers().map(p => p.role))];
   if (!assigned.length) return order.slice(0, 4); // noch kein Clan (z. B. Testmodus)
   const result = order.filter(r => assigned.includes(r));
-  for (const r of assigned) if (result.length < 4 && !result.includes(r)) result.push(r);
+  for (const r of assigned) if (!result.includes(r)) result.push(r);
   return result;
 }
 

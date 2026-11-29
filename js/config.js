@@ -22,6 +22,7 @@ export const GAME = {
 
   // Rollen: Jedes Kind bekommt eine ausgedruckte Rollenkarte (print.html).
   // Die Ziffer steht NUR auf der Karte – gebraucht am Waldrand.
+  // Jedes Kind bekommt eine andere Rolle (9 Rollen → bis zu 9 Kinder ohne Doppelte).
   roles: {
     // Bewusst ohne Symbole: Emojis würden mit der Pfotenschrift verwechselt
     // title = weiblich, m = männlich (je nach Eintrag in „Clan einrichten“)
@@ -31,6 +32,9 @@ export const GAME = {
     faehrte:    { title: 'Fährtenleserin', m: 'Fährtenleser', digit: 6, text: 'Du findest jede Spur, auch die kleinste.' },
     waechterin: { title: 'Wächterin',      m: 'Wächter',      digit: 5, text: 'Du hältst Wache, wenn alle anderen schlafen.' },
     seherin:    { title: 'Sternenseherin', m: 'Sternenseher', digit: 9, text: 'Du verstehst die Zeichen des SternenClans.' },
+    kundschaft: { title: 'Kundschafterin', m: 'Kundschafter', digit: 4, text: 'Du erkundest als Erste, was hinter dem nächsten Hügel liegt.' },
+    kletterin:  { title: 'Kletterin',      m: 'Kletterer',    digit: 7, text: 'Kein Baum ist dir zu hoch, kein Ast zu dünn.' },
+    botin:      { title: 'Botin',          m: 'Bote',         digit: 2, text: 'Du überbringst Nachrichten schneller als der Wind.' },
   },
 
   // Mitspielende Kinder gibt es hier bewusst nicht (echte Namen gehören nicht ins öffentliche Repo).
@@ -152,7 +156,7 @@ export const GAME = {
       story: 'Drei Stämme aus einer Wurzel – jeder wächst in seine eigene Richtung, und doch halten sie fest zusammen. So ist es auch in einem Clan. Von hier aus behält die Wächter-Eiche den Weg in den Wald im Blick. Sie lässt euch nur weiter, wenn ihr den Krallen-Code kennt – und den findet ihr nur, wenn alle ihr Wissen teilen.',
       puzzle: {
         type: 'roles',
-        order: ['seherin', 'heilerin', 'waechterin', 'faehrte'],
+        order: ['seherin', 'heilerin', 'waechterin', 'faehrte', 'kletterin', 'jaegerin', 'botin', 'kaempferin', 'kundschaft'], // nur vergebene Rollen zählen
         question: 'Auf jeder eurer Rollenkarten steht eine geheime Zahl. Welchen Code ergeben diese Zeichen?',
       },
       hints: ['Holt eure Rollenkarten heraus! Jede hat ein Zeichen und eine Zahl.', 'Sucht die Karten mit genau diesen Zeichen und lest die Zahlen der Reihe nach.'],

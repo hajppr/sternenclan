@@ -29,6 +29,7 @@ function qr(text) {
 const EYE_COLORS = {
   heilerin: '#7ccf5f', jaegerin: '#f0a830', kaempferin: '#ff7a2a',
   faehrte: '#e9d145', waechterin: '#5d8dff', seherin: '#79d4ff',
+  kundschaft: '#9be36a', kletterin: '#d98a3a', botin: '#c9a0ff',
 };
 const DEFAULT_EYES = '#e3b341';
 
