@@ -364,13 +364,13 @@ select {
 /* Mondstein heben (Multitouch) */
 .touchstone {
   --glow: 0;
-  width: min(70vw, 340px);
+  width: min(88vw, 460px);
   aspect-ratio: 1;
   margin: 16px auto;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 40% 35%, #fffbe8, #d9e6f2 35%, #8fa7c4 70%, #4b5f7d);
+  background: radial-gradient(ellipse at 40% 35%, #fffbe8, #d9e6f2 35%, #8fa7c4 70%, #4b5f7d);
   box-shadow: 0 0 calc(20px + var(--glow) * 60px) calc(var(--glow) * 20px) rgba(255, 246, 216, calc(0.3 + var(--glow) * 0.6));
   color: #1f2a3a;
   font: 700 1.6rem var(--sans);
@@ -491,7 +491,8 @@ select {
   .slots:has(.role-label) .slot { gap: 10px; min-width: 150px; }
   .slot .role-label { font-size: 1.25rem; font-weight: 600; }
   .slots:has(.role-label) .slot input { width: 110px; min-height: 96px; font-size: 2.8rem; border-radius: 16px; }
-  .touchstone { width: min(270px, calc(100dvh - 420px)); min-width: 200px; margin: 8px auto; }
+  /* Mondsiegel: so groß wie möglich, notfalls oval, damit 7 Finger bequem Platz haben */
+  .touchstone { width: min(100%, 760px); aspect-ratio: auto; height: max(240px, calc(100dvh - 420px)); margin: 8px auto; font-size: 2.2rem; }
   .parchment { padding: 14px 18px; margin-top: 10px; }
 
   /* Kartenansicht: Karte links in voller Höhe, rechts Witterung, Hinweis, Knöpfe */
@@ -558,7 +559,7 @@ select {
   .trail { margin-bottom: 8px; }
   .trail span { width: 26px; height: 26px; font-size: 0.8rem; }
   .slot input { min-height: 44px; }
-  .touchstone { width: min(240px, calc(100dvh - 330px)); min-width: 170px; }
+  .touchstone { width: min(100%, 640px); height: max(200px, calc(100dvh - 330px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
