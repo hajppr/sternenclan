@@ -137,6 +137,32 @@ const roleCards = !players.length ? noPlayers : players.map(p => {
     </div>`;
 }).join('');
 
+// Rollenkarten klein (Variante): Vorder- und Rückseite nebeneinander, in der Mitte knicken
+// und zusammenkleben. Knick an senkrechter Linie → Rückseite muss nicht gedreht werden.
+const roleCardsMini = !players.length ? noPlayers : players.map(p => {
+  const r = GAME.roles[p.role];
+  return `
+    <div class="minifold">
+      <div class="card mini">
+        ${band(GAME.clan, { color: EYE_COLORS[p.role] })}
+        <div class="body">
+          <p class="apprentice" style="--len: ${[...p.apprentice].length}">${p.apprentice}</p>
+          <div class="caps role-title">${roleTitle(p)}</div>
+          <p class="role-text">${r.text}</p>
+        </div>
+        ${forest}
+      </div>
+      <div class="card mini back">
+        ${band(GAME.clan, { color: null })}
+        <div class="body">
+          <div class="secret">Geheime Zahl – nur zeigen, wenn der Clan sie braucht:</div>
+          <div class="digit">${r.digit}</div>
+        </div>
+        ${forest}
+      </div>
+    </div>`;
+}).join('');
+
 // Aushänge: ganze A4-Seite, hell (werden zu Hause gedruckt)
 const sheetHead = (title, sub) => `
   <header class="sheet-head">
@@ -206,6 +232,7 @@ const sections = [
   ['spielleitung', 'Spielleitung – nicht den Kindern zeigen!', gmSheet],
   ['qr-karten', 'QR-Karten für die Stationen (ausschneiden, an der gestrichelten Linie knicken, zusammenkleben)', `<div class="folds">${stationCards}</div>`],
   ['rollenkarten', 'Rollenkarten', `<div class="grid two">${roleCards}</div>`],
+  ['rollenkarten-klein', 'Rollenkarten klein, Variante (ausschneiden, an der gestrichelten Linie knicken, zusammenkleben)', `<div class="minifolds">${roleCardsMini}</div>`],
   ['pfotenschrift', 'Pfotenschrift-Tafel (Station 2, an der Haustür verstecken)', pawTable],
   herbSheet && ['vorrat-der-heilerin', 'Vorrat der Heilerin (Station 7, zur QR-Karte)', herbSheet],
   preyCards && ['beutekarten', 'Beutekarten (Jagdgebiet; ausschneiden, an der gestrichelten Linie knicken, zusammenkleben)', `<div class="folds">${preyCards}</div>`],

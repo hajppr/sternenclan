@@ -195,6 +195,23 @@
     .sheet.half .herbs b { font-size: 1.3rem; }
     .sheet.half .herbs span { font-size: 1.1rem; margin-top: 0; }
 
+    /* Rollenkarten klein (Variante): 2 × 8,5 × 6,2 cm nebeneinander, Knick in der Mitte */
+    .minifolds { display: grid; grid-template-columns: 170mm; gap: 5mm; justify-content: center; }
+    .minifold { display: grid; grid-template-columns: 85mm 85mm; height: 62mm; break-inside: avoid; }
+    .minifold .card { border-radius: 0; height: 62mm; }
+    .minifold .card:first-child { border-right: 0.3mm dashed #999; }
+    .minifold .card.back { border-left: 0; }
+    .minifold .band { padding: 1.5mm 2mm 1mm; }
+    .minifold .band .cover-title { font-size: 0.95rem; }
+    .minifold .eyes { width: 24%; margin-top: 0.5mm; }
+    .minifold .card .body { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1mm 4mm 1.5mm; container-type: inline-size; }
+    .minifold .forest { height: 5mm; }
+    .minifold .apprentice { font-size: min(1.8rem, calc(100cqw / (var(--len, 11) * 0.84))); line-height: 1.05; margin: 0; white-space: nowrap; }
+    .minifold .role-title { margin: 1mm 0 1.5mm; font-size: 0.75rem; }
+    .minifold .role-text { font-size: 0.9rem; margin: 0; }
+    .minifold .back .secret { border-top: 0; padding: 0; font-size: 0.85rem; font-style: italic; }
+    .minifold .back .digit { font-size: 3.2rem; line-height: 1; margin-top: 2mm; }
+
     @media print {
       section > h2 { display: none; }
       .screen-only, .screen-only-inline, .photo .download { display: none; }
