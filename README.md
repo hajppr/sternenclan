@@ -16,7 +16,7 @@ Sonnenuntergang am 4.12. ist gegen **16:15 Uhr** → gegen **14:00 Uhr** starten
 | 0:52 | 6 Die Wächter-Eiche | Waldrand an der Querstraße | Krallen-Code aus den Rollenkarten |
 | 1:02 | 7 Der Heilerbau | hinter dem Bolzplatz | Kräuterkunde |
 | 1:12 | 8 Die falsche Spur | Feldweg, Südost-Ecke | Welche Botschaft ist vom SchattenClan? |
-| 1:20 | 9 Der Schatz des Mondsteins | Wäldchen an der Nordost-Ecke | Truhe finden, gemeinsam den Bann brechen (alle Finger aufs Tablet), erst dann darf sie mit |
+| 1:20 | 9 Der Schatz des Mondsteins | Wäldchen an der Nordost-Ecke | QR-Karte am großen Baum scannen, dann die Truhe in der Nähe suchen, gemeinsam den Bann brechen (alle Finger aufs Mondsiegel auf dem Tablet), erst dann darf sie mit |
 | 1:25 | Heimweg | denselben Weg zurück | ca. 1 km, Truhe wird mitgetragen, ggf. schon in der Dämmerung (Taschenlampen!) |
 | 1:45 | 10 Heimkehr ins Lager | Zuhause | Zahlenschloss öffnen → Kriegerzeremonie, Kuchen |
 
@@ -57,9 +57,9 @@ Hinweis: Bei einem öffentlichen Repo ist der Code (inkl. Lösungen) einsehbar. 
 - [ ] `print.html` **von der veröffentlichten Adresse** drucken (Rollenkarten und Urkunden enthalten die eingerichteten Namen)
 - [ ] QR-Karten und Beutekarten laminieren bzw. in Klarsichthüllen (Dezember = nass)
 - [ ] Truhe + 4-stelliges Zahlenschloss kaufen, auf den Code einstellen (steht im Spielleitungs-Blatt)
-- [ ] Urkunden + Überraschung in die Truhe
+- [ ] Urkunden + Mondsteine (einer pro Kind) in die Truhe – die App verrät nicht, wie viele es sind
 - [ ] **Strecke mit dem Spiel-Tablet ablaufen** (Standort an, Chrome Standort erlauben): in der Spielleitung an jedem Versteck auf „📍 Position“ tippen. Ungenauer als ±15 m? Kurz warten und nochmal tippen.
-- [ ] Ca. 1 Stunde vorher: QR-Karten, Beutekarten und Truhe verstecken (zweiter Erwachsener?)
+- [ ] Ca. 1 Stunde vorher: QR-Karten, Beutekarten und Truhe verstecken (zweiter Erwachsener?). Station 9: QR-Karte an den großen Baum, die Truhe **ein paar Meter entfernt** und nicht direkt sichtbar – die Kinder suchen sie erst nach dem Scannen
 - [ ] Tablet: Seite **im WLAN zu Hause einmal komplett öffnen** (dann läuft sie offline), Lautstärke hoch, Akku voll
 - [ ] Testlauf: einmal komplett durchspielen, dann in `#/gm` „Spielstand zurücksetzen“
 - [ ] Taschenlampen, Powerbank, Gefrierbeutel fürs Tablet bei Regen
@@ -78,7 +78,8 @@ Die QR-Codes lassen sich auch mit der Kamera-App scannen. Die GPS-Punkte werden 
 
 - **Das Repo ist öffentlich.** Keine Straßennamen, Adressen oder echten Namen der Kinder in hochgeladene Dateien schreiben. Namen nur in der Spielleitung eintragen (bleiben auf dem Gerät), Orte nur in `privat/`.
 
-- **Ein Tablet für alle** ist der Hauptmodus. Zusätzliche Handys (zu zweit) können parallel mitspielen – jedes Gerät hat seinen eigenen Spielstand.
+- **Ein Tablet für alle** ist der Hauptmodus. Zusätzliche Handys (zu zweit) können parallel mitspielen – jedes Gerät hat seinen eigenen Spielstand und muss vorher über die Start-Adresse **„Spiel starten“** gedrückt haben.
+- **Spaziergänger:** Wer eine QR-Karte mit einem Gerät scannt, auf dem das Spiel nicht eingerichtet/gestartet ist, sieht nur den Hinweis „Hier läuft gerade eine Schnitzeljagd! … Bitte hängen lassen“ – die Station öffnet sich nicht. Das gilt auch fürs eigene Handy beim Verstecken. Zeigt das Tablet den Hinweis (Speicher gelöscht), die Start-Adresse ohne `#/s/…` öffnen (z. B. Start-QR) → Vorbereitung.
 - QR-Codes können mit dem **Scanner in der App** oder mit der **normalen Kamera-App** gescannt werden. Falls nichts geht: den Spurcode unter dem QR eintippen.
 - **Android/Chrome:** Chrome-Menü (⋮) → **„App installieren“** (heißt manchmal „Zum Startbildschirm hinzufügen“ → „Installieren“). Dann startet die App im Vollbild ohne Adressleiste und ohne Android-Leisten (wischen vom Rand holt sie kurz zurück). Wurde sie früher schon hinzugefügt: altes Symbol entfernen und neu installieren, sonst bleibt es eine einfache Verknüpfung mit Leisten. Spielstand bleibt derselbe wie in Chrome.
 - Auch ohne Installation schaltet die App bei „Spiel starten“ in den Vollbildmodus, und der Bildschirm geht während des Spiels nicht aus. Nach dem Neuladen holt das erste Antippen den Vollbildmodus zurück.
