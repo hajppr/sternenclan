@@ -98,7 +98,7 @@ function route() {
 }
 
 function render(page, arg) {
-  if (page === 's' && arg && byToken(arg)) return viewStation(byToken(arg));
+  if (page === 's' && arg && byToken(arg)) return gameRunning() || preview ? viewStation(byToken(arg)) : viewPasserby();
   if (page === 'intro') return viewIntro(Number(arg) || 0);
   if (page === 'scan') return viewScan();
   if (page === 'gm') return viewGM();
@@ -145,6 +145,18 @@ function viewHome() {
 
   // Während des Spiels ist die Kartenseite der Startpunkt (z. B. nach dem Neuöffnen der App)
   return viewMap();
+}
+
+// Fremdes Handy scannt eine QR-Karte (neugierige Spaziergänger): kein Spielstand → nur ein Hinweis,
+// die Station wird nicht geöffnet und nichts gespeichert.
+function viewPasserby() {
+  app.innerHTML = `
+    <div class="card center" style="margin-top:12vh">
+      <div class="chip">🐾 Schnitzeljagd</div>
+      <h2>Hier läuft gerade eine Schnitzeljagd!</h2>
+      <p class="story">Diese Karte gehört zu einem Kindergeburtstag. Die Kinder sind heute unterwegs und suchen genau diese Karte.</p>
+      <p class="story"><b>Bitte hängen lassen und nicht verraten. Danke!</b></p>
+    </div>`;
 }
 
 // ---------------------------------------------------------------------------
