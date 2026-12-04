@@ -210,11 +210,11 @@ export const GAME = {
     {
       id: 'mondstein', token: 'z1mo', title: 'Der Schatz des Mondsteins', place: 'Großer Baum an der Ecke',
       map: { x: 486, y: 706 },
-      gm: { hide: 'Truhe mit Zahlenschloss am großen Baum genau an der Ecke, wo der Weg nach Westen abbiegt (+ QR-Karte darauf).', prep: 'Truhe vorher verstecken, Urkunden + Überraschung hinein, Zahlenschloss zu!' },
-      story: 'Unter dem großen Baum steht eine alte Truhe – der Schrein des Mondsteins! Auf ihrem Deckel leuchtet das Mondsiegel. Der Mondstein selbst ruht darin, doch die Truhe ist verschlossen – und mit einem uralten Bann belegt: Niemand darf sie von diesem Ort forttragen. Nur im Lager, im Kreis des ganzen Clans, lässt sie sich öffnen.',
+      gm: { hide: 'QR-Karte an den großen Baum genau an der Ecke, wo der Weg nach Westen abbiegt. Truhe mit Zahlenschloss ein paar Meter entfernt verstecken (nicht direkt sichtbar).', prep: 'Truhe vorher verstecken, Urkunden + Überraschung hinein, Zahlenschloss zu!' },
+      story: 'Hier am großen Baum hat der Clan vor langer Zeit eine Truhe versteckt – darin ruht der Schatz des Mondsteins! Sucht sie gut, sie muss ganz in der Nähe sein. Doch Vorsicht: Die Truhe ist verschlossen und mit einem uralten Bann belegt. Niemand darf sie von diesem Ort forttragen. Nur im Lager, im Kreis des ganzen Clans, lässt sie sich öffnen.',
       puzzle: {
         type: 'touch',
-        question: 'Solange der Bann wirkt, darf die Truhe diesen Ort nicht verlassen. Nur wenn alle gleichzeitig eine Pfote auf das Mondsiegel legen, wird der Bann gebrochen. Legt alle einen Finger auf das leuchtende Siegel und haltet fest!',
+        question: 'Habt ihr die Truhe gefunden? Solange der Bann wirkt, darf die Truhe diesen Ort nicht verlassen. Lichtstern hat euch das Mondsiegel geschickt – es leuchtet auf eurem Tablet. Nur wenn alle gleichzeitig eine Pfote darauflegen, wird der Bann gebrochen. Legt alle einen Finger auf das Siegel und haltet fest!',
       },
       hints: ['Wirklich alle müssen gleichzeitig einen Finger auf das leuchtende Siegel legen – und kurz festhalten.'],
       next: 'Der Bann ist gebrochen! Jetzt dürft ihr den Schatz mitnehmen. Tragt die Truhe gemeinsam ins Lager. Geht am Wäldchen vorbei in Richtung Sonnenuntergang, dann den Donnerweg nach Norden und am Ende wieder zurück ins Lager. Bleibt zusammen – eine echte Clankatze lässt niemanden zurück!',
@@ -223,7 +223,7 @@ export const GAME = {
       id: 'heimkehr', token: 'v4lt', title: 'Heimkehr ins Lager', place: 'Zuhause',
       map: { x: 275, y: 80, via: [[347, 645], [356, 551], [378, 384], [392, 285], [404, 174], [306, 151], [306, 80]] },
       gm: { hide: 'QR-Karte an die Haustür oder auf den Tisch, an dem die Truhe geöffnet wird.', prep: 'Kuchen bereitstellen 🎂' },
-      story: 'Ihr seid zurück im Lager! Lichtstern erwartet euch schon. Nur wer die Krallenzeichen kennt, kann die Truhe öffnen und den Mondstein erblicken. Erinnert ihr euch an die Zeichen, die ihr unterwegs gesammelt habt?',
+      story: 'Ihr seid zurück im Lager! Lichtstern erwartet euch schon. Nur wer die Krallenzeichen kennt, kann die Truhe öffnen und den Schatz des Mondsteins erblicken. Erinnert ihr euch an die Zeichen, die ihr unterwegs gesammelt habt?',
       puzzle: { type: 'lock' },
       hints: [], // werden unten aus den Krallenzeichen erzeugt
       next: null,
